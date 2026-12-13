@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: notesapp
+  datasource:
+    url: jdbc:postgresql://localhost:5432/notes-app
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: update #data-defination-language(create/update the missing tables in the DB on application start)
+server:
+  port: 8081
