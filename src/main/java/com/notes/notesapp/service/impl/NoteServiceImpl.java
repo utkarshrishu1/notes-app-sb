@@ -13,6 +13,9 @@ import com.notes.notesapp.repository.NoteRepository;
 import com.notes.notesapp.service.NoteService;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -44,18 +47,15 @@ public class NoteServiceImpl implements NoteService {
     }
 
     @Override
-    public List<NoteDTO> getAllNotes() {
+    public Page<NoteDTO> getAllNotes(int page, int size) {
 
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         CustomUserDetails customUserDetails = (CustomUserDetails) authentication.getPrincipal();
         User user = customUserDetails.getUser();
 
-        Iterable<Note> iterable = noteRepository.findByUserId(user.getId());
-        List<NoteDTO> notesList = new ArrayList<>();
-        iterable.forEach((it)->{
-            notesList.add(NoteMapper.toDTO(it));
-        });
-        return notesList;
+        Pageable pageable = PageRequest.of(page, size);
+        Page<Note> notes = noteRepository.findByUserId(user.getId(), pageable);
+        return notes.map(NoteMapper::toDTO);
     }
 
     @Override

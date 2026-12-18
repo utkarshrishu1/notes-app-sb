@@ -10,6 +10,7 @@ import com.notes.notesapp.service.NoteService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -29,8 +30,8 @@ public class NoteController {
     }
 
     @GetMapping
-    public ResponseEntity<List<NoteDTO>> getAllNotes() {
-        return new ResponseEntity<>(noteService.getAllNotes(), HttpStatus.OK);
+    public ResponseEntity<Page<NoteDTO>> getAllNotes(@RequestParam int page, @RequestParam int size) {
+        return new ResponseEntity<>(noteService.getAllNotes(page, size), HttpStatus.OK);
     }
 
     @GetMapping("/note/{id}")
